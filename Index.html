@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вологда — душа Русского Севера</title>
+    <style>
+        :root {
+            --bg: #f2f2f2;
+            --red: #b01c2e;
+            --dark-red: #8b1522;
+            --gold: #d4af37;
+            --dark: #2d2d2d;
+            --white: #ffffff;
+            --gray: #888888;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            background: #1a1a1a;
+            color: var(--dark);
+            scroll-behavior: smooth;
+        }
+
+        .presentation {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--white);
+        }
+
+        /* --- Слайды --- */
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px 30px;
+            position: relative;
+            page-break-after: always;
+        }
+
+        .slide-content {
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .slide-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--red);
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .slide-underline {
+            width: 180px;
+            height: 4px;
+            background: var(--red);
+            margin-bottom: 30px;
+            border-radius: 2px;
+        }
+
+        /* --- Слайд 1: Титульный --- */
+        .hero-slide {
+            background: var(--red);
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-slide .hero-badge {
+            background: var(--dark-red);
+            padding: 30px 60px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .hero-slide h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--white);
+            letter-spacing: 8px;
+        }
+
+        .hero-slide .hero-subtitle {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        .hero-slide .hero-icon {
+            font-size: 4rem;
+            margin-top: 30px;
+            color: var(--white);
+        }
+
+        /* --- Слайд 2: Легенда --- */
+        .two-column {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .two-column .text-col {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .two-column .image-col {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .image-placeholder {
+            background: #e0ddd5;
+            border-radius: 12px;
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+            font-size: 1.1rem;
+            border: 2px dashed #ccc;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-placeholder .icon {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+
+        .image-placeholder .caption {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        .text-col p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        /* --- Слайд 3: Герб и Флаг --- */
+        .heraldry-grid {
+            display: flex;
+            gap: 60px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .heraldry-item {
+            flex: 1;
+            min-width: 280px;
+            max-width: 420px;
+            text-align: center;
+        }
+
+        .shield-display {
+            width: 180px;
+            height: 210px;
+            background: var(--red);
+            margin: 0 auto 15px;
+            border-radius: 20px 20px 30px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid var(--gold);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            color: var(--gold);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .shield-display .big-icon {
+            font-size: 3.5rem;
+            line-height: 1;
+        }
+
+        .shield-display .label {
+            font-size: 0.9rem;
+            color: var(--white);
+            margin-top: 5px;
+        }
+
+        .flag-display {
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto 15px;
+            background: var(--red);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .flag-display .flag-body {
+            padding: 30px 20px;
+            text-align: center;
+            color: var(--gold);
+            font-size: 2.5rem;
+        }
+
+        .flag-display .flag-stripe {
+            background: var(--white);
+            padding: 8px;
+            text-align: center;
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        .heraldry-item h3 {
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .heraldry-item .desc {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* --- Слайд 4: Достопримечательности --- */
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .attraction-card {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .attraction-card .card-image {
+            width: 120px;
+            height: 120px;
+            min-width: 120px;
+            background: #e0ddd5;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #999;
+            border: 2px dashed #ccc;
+        }
+
+        .attraction-card .card-info h4 {
+            font-size: 1.15rem;
+            color: var(--red);
+            margin-bottom: 5px;
+        }
+
+        .attraction-card .card-info p {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* --- Слайд 5: Финальный --- */
+        .final-slide {
+            background: var(--red);
+            text-align: center;
+            color: var(--white);
+        }
+
+        .final-slide h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .final-slide .poem {
+            font-size: 1.6rem;
+            color: var(--gold);
+            font-style: italic;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .final-slide .thanks {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* --- Навигация --- */
+        .nav-dots {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .nav-dots a {
+            width: 12px;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            display: block;
+            transition: all 0.3s;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .nav-dots a:hover,
+        .nav-dots a.active {
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-size: 0.8rem;
+            color: #aaa;
+        }
+
+        .hero-slide .slide-number,
+        .final-slide .slide-number {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Мобильная адаптация */
+        @media (max-width: 768px) {
+            .hero-slide h1 {
+                font-size: 3rem;
+                letter-spacing: 4px;
+            }
+            .hero-slide .hero-subtitle {
+                font-size: 1.3rem;
+            }
+            .slide-title {
+                font-size: 1.6rem;
+            }
+            .attractions-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-dots {
+                right: 8px;
+                gap: 8px;
+            }
+            .nav-dots a {
+                width: 8px;
+                height: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигационные точки -->
+    <div class="nav-dots" id="navDots">
+        <a href="#slide1" title="Титул"></a>
+        <a href="#slide2" title="История"></a>
+        <a href="#slide3" title="Герб и Флаг"></a>
+        <a href="#slide4" title="Достопримечательности"></a>
+        <a href="#slide5" title="Финал"></a>
+    </div>
+
+    <div class="presentation">
+
+        <!-- Слайд 1: Титульный -->
+        <div class="slide hero-slide" id="slide1">
+            <div class="hero-badge">
+                <h1>ВОЛОГДА</h1>
+            </div>
+            <p class="hero-subtitle">Душа Русского Севера</p>
+            <p class="hero-icon">⚔️&nbsp;👑</p>
+            <span class="slide-number">1 / 5</span>
+        </div>
+
+        <!-- Слайд 2: Как появился город -->
+        <div class="slide" id="slide2">
+            <div class="slide-content">
+                <h2 class="slide-title">Как появился город: Легенда о Герасиме Вологодском</h2>
+                <div class="slide-underline"></div>
+                <div class="two-column">
+                    <div class="text-col">
+                        <p>История начинается в <strong>1147 году</strong>. Согласно «Повести о чудесах Герасима Вологодского», монах Герасим пришёл из Киева на реку Вологду. На месте, где сейчас стоит город, он основал Троицкий монастырь (ныне утраченный).</p>
+                        <p>Название «Вологда» происходит от древне-вепсского слова <em>«valkita»</em> (волок) или <em>«valgeda»</em> (белая). Официальной датой рождения города считается именно год основания монастыря.</p>
+                    </div>
+                    <div class="image-col">
+                        <div class="image-placeholder">
+                            <span class="icon">🏛️</span>
+                            <span>Река Вологда и монастырь</span>
+                            <span class="caption">Изображение: Троицкий монастырь (утрачен)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <span class="slide-number">2 / 5</span>
+        </div>
+
+        <!-- Слайд 3: Герб и Флаг -->
+        <div class="slide" id="slide3">
+            <div class="slide-content">
+                <h2 class="slide-title">Символика города: Герб и Флаг</h2>
+                <div class="slide-underline"></div>
+                <div class="heraldry-grid">
+                    <!-- Герб -->
+                    <div class="heraldry-item">
+                        <div class="shield-display">
+                            <span class="big-icon">⚔️</span>
+                            <span>ДЕСНИЦА</span>
+                            <span class="big-icon">👑</span>
+                            <span class="label">Держава</span>
+                        </div>
+                        <h3>Герб Вологды</h3>
+                        <p class="desc">В красном поле выходящая из серебряного облака золотая рука (десница), держащая золотую державу и серебряный меч. Красный цвет — храбрость, золото — богатство, меч — правосудие, держава — власть.</p>
+                    </div>
+                    <!-- Флаг -->
+                    <div class="heraldry-item">
+                        <div class="flag-display">
+                            <div class="flag-body">⚔️ 👑</div>
+                            <div class="flag-stripe">ВОЛОГДА</div>
+                        </div>
+                        <h3>Флаг города</h3>
+                        <p class="desc">Прямоугольное полотнище красного цвета с двусторонним изображением герба в центре. Вдоль нижнего края — белая полоса с надписью «Вологда». Утверждён в 2003 году.</p>
+                    </div>
+                </div>
+            </div>
+            <span class="slide-number">3 / 5</span>
+        </div>
+
+        <!-- Слайд 4: Достопримечательности -->
+        <div class="slide" id="slide4">
+            <div class="slide-content">
+                <h2 class="slide-title">Главные достопримечательности</h2>
+                <div class="slide-underline"></div>
+                <div class="attractions-grid">
+                    <div class="attraction-card">
+                        <div class="card-image">🏰</div>
+                        <div class="card-info">
+                            <h4>Вологодский Кремль</h4>
+                            <p>Сердце города. Комплекс Архиерейского двора (XVI–XIX вв.) с мощными стенами и башнями.</p>
+                        </div>
+                    </div>
+                    <div class="attraction-card">
+                        <div class="card-image">⛪</div>
+                        <div class="card-info">
+                            <h4>Софийский собор</h4>
+                            <p>Построен Иваном Грозным в 1568–1570 гг. Старейшее каменное здание города. Фрески XVII века.</p>
+                        </div>
+                    </div>
+                    <div class="attraction-card">
+                        <div class="card-image">🧵</div>
+                        <div class="card-info">
+                            <h4>Музей Кружева</h4>
+                            <p>Вологда — столица русского кружева. Уникальные экспонаты, золотное и льняное плетение.</p>
+                        </div>
+                    </div>
+                    <div class="attraction-card">
+                        <div class="card-image">🪵</div>
+                        <div class="card-info">
+                            <h4>Дом с резным палисадом</h4>
+                            <p>Памятник деревянного зодчества XIX века. Символ Вологды благодаря известной песне.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <span class="slide-number">4 / 5</span>
+        </div>
+
+        <!-- Слайд 5: Финальный -->
+        <div class="slide final-slide" id="slide5">
+            <h2>Добро пожаловать в Вологду!</h2>
+            <p class="poem">«Вологда-гду, Вологда-гда,<br>где резной палисад и кружева...»</p>
+            <p class="thanks">Спасибо за внимание!<br><small>Презентацию подготовила нейросеть</small></p>
+            <span class="slide-number">5 / 5</span>
+        </div>
+
+    </div>
+
+    <!-- Подсветка активной точки -->
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.nav-dots a');
+
+        function updateActiveDot() {
+            let current = '';
+            slides.forEach((slide, index) => {
+                const rect = slide.getBoundingClientRect();
+                if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
+                    current = slide.id;
+                }
+            });
+            dots.forEach(dot => {
+                dot.classList.remove('active');
+                if (dot.getAttribute('href') === '#' + current) {
+                    dot.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveDot);
+        updateActiveDot();
+    </script>
+
+</body>
+  </html>
